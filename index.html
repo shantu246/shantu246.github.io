@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>可爱日常 · 今日</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <nav class="top-nav card">
+      <a class="nav-link active" href="./index.html">今日</a>
+      <a class="nav-link" href="./month.html">整月</a>
+      <a class="nav-link" href="./year.html">整年</a>
+      <a class="nav-link" href="./journal.html">日志/心情</a>
+    </nav>
+
+    <header class="header">
+      <div>
+        <h1>🐾 可爱日常打卡（今日）</h1>
+        <p id="todayText" class="sub"></p>
+        <p id="streakText" class="sub"></p>
+      </div>
+      <button id="resetTodayBtn" class="btn btn-ghost">重置今日</button>
+    </header>
+
+    <section class="card scene-board" aria-hidden="true">
+      <span class="sticker-float s1">🌈</span>
+      <span class="sticker-float s2 alt">✨</span>
+      <span class="sticker-float s3">🐾</span>
+      <span class="sticker-float s4 alt">🌼</span>
+      <svg class="doodle" viewBox="0 0 520 220">
+        <path d="M18 188h484"/>
+        <path d="M48 188c18-42 46-62 84-62 36 0 68 20 88 62"/>
+        <path d="M94 128l28-28 24 28"/>
+        <path d="M248 188v-72l38-24 42 24v72"/>
+        <path d="M260 188h56"/>
+        <path d="M272 140h16v18h-16z"/>
+        <path d="M300 140h16v18h-16z"/>
+        <path d="M260 104h68"/>
+        <path d="M366 188v-52"/>
+        <path d="M366 138c-18 0-28-14-28-28 14 0 24 8 28 18"/>
+        <path d="M366 138c18 0 28-14 28-28-14 0-24 8-28 18"/>
+        <path d="M428 184c0-18 12-28 28-28 14 0 22 8 24 18"/>
+        <path d="M432 158l12-10 8 10"/>
+        <circle cx="447" cy="166" r="2"/>
+        <circle cx="462" cy="166" r="2"/>
+      </svg>
+      <p class="ink-note">手绘场景：小屋、山坡、树和小猫，像涂鸦本一样更生动。</p>
+    </section>
+
+    <section class="card">
+      <h2>今日完成情况</h2>
+      <div id="grid" class="grid"></div>
+
+      <div class="progress-wrap">
+        <div class="progress-text"><span id="doneCount">0</span>/8 已完成</div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>分类管理（最多 8 项）</h2>
+      <form id="addForm" class="add-form">
+        <input id="nameInput" type="text" maxlength="12" placeholder="例如：阅读" required />
+        <input id="colorInput" type="color" value="#4f46e5" />
+        <button type="submit" class="btn">添加分类</button>
+      </form>
+      <ul id="categoryList" class="category-list"></ul>
+      <p class="tip">点击上方格子即可标记完成/取消完成。颜色由分类决定，可自定义。</p>
+    </section>
+
+    <section id="stickerPanel" class="sticker-panel hidden" aria-live="polite">
+      <div class="sticker">🎉</div>
+      <div>
+        <h3>今日 8 格全满！</h3>
+        <p>你太棒了，送你一枚今日贴画！</p>
+      </div>
+    </section>
+  </main>
+
+  <section id="celebrationOverlay" class="celebration-overlay hidden" aria-live="polite">
+    <div class="celebration-content">
+      <img class="celebration-gif" src="https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif" alt="庆祝动图" />
+      <h2>太强了！今日全完成 ✨</h2>
+      <p>8/8 已达成，给你一场全屏庆祝！</p>
+      <button id="closeCelebrateBtn" class="btn" type="button">收下贴画</button>
+    </div>
+    <div id="confettiLayer" class="confetti-layer"></div>
+  </section>
+
+  <template id="gridItemTemplate">
+    <button class="grid-item" type="button">
+      <span class="dot"></span>
+      <span class="name"></span>
+      <span class="status">未完成</span>
+    </button>
+  </template>
+
+  <template id="categoryItemTemplate">
+    <li class="category-item">
+      <span class="swatch"></span>
+      <input class="category-name" maxlength="12" />
+      <input class="category-color" type="color" />
+      <button class="btn btn-danger" type="button">删除</button>
+    </li>
+  </template>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>可爱日常 · 日志</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <nav class="top-nav card">
+      <a class="nav-link" href="./index.html">今日</a>
+      <a class="nav-link" href="./month.html">整月</a>
+      <a class="nav-link" href="./year.html">整年</a>
+      <a class="nav-link active" href="./journal.html">日志/心情</a>
+    </nav>
+
+    <header class="header">
+      <div>
+        <h1>📔 日志与心情</h1>
+        <p id="todayText" class="sub"></p>
+      </div>
+    </header>
+
+    <section class="card settings-row">
+      <label for="fontSelect">页面字体：</label>
+      <select id="fontSelect" class="font-select">
+        <option value="\"Arial Rounded MT Bold\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif">圆润默认</option>
+        <option value="\"Comic Sans MS\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif">手写可爱</option>
+        <option value="\"Nunito\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif">柔和简洁</option>
+        <option value="\"Baloo 2\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif">卡通圆体</option>
+      </select>
+      <button id="saveFontBtn" class="btn" type="button">保存字体</button>
+    </section>
+
+    <section class="card scene-board" aria-hidden="true">
+      <span class="sticker-float s1">🐟</span>
+      <span class="sticker-float s2 alt">💙</span>
+      <span class="sticker-float s3">🪶</span>
+      <span class="sticker-float s4 alt">🌊</span>
+      <svg class="doodle" viewBox="0 0 520 220">
+        <path d="M24 188h472"/>
+        <path d="M68 188c0-26 16-42 44-42s42 16 44 42"/>
+        <path d="M78 146h24"/>
+        <path d="M88 134c0-8 6-14 14-14 6 0 12 4 14 10"/>
+        <path d="M246 178c22-18 54-18 76 0"/>
+        <path d="M258 170c8-10 20-14 32-14 12 0 24 4 32 14"/>
+        <circle cx="276" cy="172" r="2"/>
+        <circle cx="306" cy="172" r="2"/>
+        <path d="M396 152c18-16 42-16 60 0"/>
+        <path d="M400 154c8 10 20 14 30 14 10 0 22-4 30-14"/>
+        <path d="M420 126l10-8 10 8"/>
+      </svg>
+      <p class="ink-note">手绘场景：小猫、鱼铺招牌和海鸥，像日记页插画。</p>
+    </section>
+
+    <section class="card">
+      <h2>今日日志</h2>
+      <div class="mood-wrap">
+        <span>今日心情：</span>
+        <div id="moodGroup" class="mood-group">
+          <button class="mood-btn" data-mood="😄" type="button">😄</button>
+          <button class="mood-btn" data-mood="🙂" type="button">🙂</button>
+          <button class="mood-btn" data-mood="😐" type="button">😐</button>
+          <button class="mood-btn" data-mood="😴" type="button">😴</button>
+          <button class="mood-btn" data-mood="😣" type="button">😣</button>
+        </div>
+      </div>
+      <textarea id="noteInput" class="note-input" maxlength="200" placeholder="写一条今日小记（最多 200 字）..."></textarea>
+      <button id="saveJournalBtn" class="btn">保存日志</button>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

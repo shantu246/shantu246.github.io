@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>可爱日常 · 整年</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <nav class="top-nav card">
+      <a class="nav-link" href="./index.html">今日</a>
+      <a class="nav-link" href="./month.html">整月</a>
+      <a class="nav-link active" href="./year.html">整年</a>
+      <a class="nav-link" href="./journal.html">日志/心情</a>
+    </nav>
+
+    <header class="header">
+      <div>
+        <h1>🌈 年视图</h1>
+        <p class="sub">全年每天一个圆点，持续记录很有成就感</p>
+      </div>
+    </header>
+
+    <section class="card scene-board" aria-hidden="true">
+      <span class="sticker-float s1">❄️</span>
+      <span class="sticker-float s2 alt">🎁</span>
+      <span class="sticker-float s3">🌲</span>
+      <span class="sticker-float s4 alt">🕯️</span>
+      <svg class="doodle" viewBox="0 0 520 220">
+        <path d="M22 190h476"/>
+        <path d="M64 190c8-26 24-40 46-40 24 0 40 14 46 40"/>
+        <path d="M92 150l12-20 12 20"/>
+        <path d="M214 190c14-38 34-58 58-58 22 0 40 12 50 30"/>
+        <path d="M258 132v-34"/>
+        <path d="M258 100l18 24h-36z"/>
+        <path d="M258 118l16 22h-32z"/>
+        <path d="M356 190v-84l26-18 28 18v84"/>
+        <path d="M368 190h30"/>
+        <path d="M374 126h10v12h-10z"/>
+        <path d="M392 126h10v12h-10z"/>
+        <circle cx="382" cy="82" r="4"/>
+        <path d="M436 162c10-8 20-8 30-2"/>
+        <path d="M436 162c6 10 18 12 28 8"/>
+      </svg>
+      <p class="ink-note">手绘场景：小塔楼与雪松，像年度纪念插画。</p>
+    </section>
+
+    <section class="card">
+      <div class="calendar-head">
+        <h2>全年圆点图</h2>
+        <div class="calendar-actions">
+          <button id="prevYearBtn" class="btn btn-ghost" type="button">上一年</button>
+          <span id="yearLabel"></span>
+          <button id="nextYearBtn" class="btn btn-ghost" type="button">下一年</button>
+        </div>
+      </div>
+      <div id="yearGrid" class="year-grid"></div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

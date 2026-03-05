@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>可爱日常 · 整月</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <nav class="top-nav card">
+      <a class="nav-link" href="./index.html">今日</a>
+      <a class="nav-link active" href="./month.html">整月</a>
+      <a class="nav-link" href="./year.html">整年</a>
+      <a class="nav-link" href="./journal.html">日志/心情</a>
+    </nav>
+
+    <header class="header">
+      <div>
+        <h1>🌙 月视图</h1>
+        <p class="sub">每天一个圆点，8/8 会显示彩虹色</p>
+      </div>
+    </header>
+
+    <section class="card scene-board" aria-hidden="true">
+      <span class="sticker-float s1">☁️</span>
+      <span class="sticker-float s2 alt">🎨</span>
+      <span class="sticker-float s3">🌿</span>
+      <span class="sticker-float s4 alt">⭐</span>
+      <svg class="doodle" viewBox="0 0 520 220">
+        <path d="M24 188h472"/>
+        <path d="M48 188c12-28 28-42 50-42s40 14 52 42"/>
+        <path d="M90 146l10-18 10 18"/>
+        <path d="M170 188c20-54 56-78 98-78 40 0 76 24 98 78"/>
+        <path d="M214 118l28-30 26 30"/>
+        <path d="M254 112l22-24 20 24"/>
+        <path d="M398 188v-58"/>
+        <path d="M398 132c-18 0-28-12-28-24 14 0 24 8 28 16"/>
+        <path d="M398 132c18 0 28-12 28-24-14 0-24 8-28 16"/>
+        <path d="M438 170c18-10 38-6 54 2"/>
+        <path d="M438 170c8 14 24 16 40 10"/>
+      </svg>
+      <p class="ink-note">手绘场景：山水和飞鸟，像素描本里的月度旅行页。</p>
+    </section>
+
+    <section class="card">
+      <div class="calendar-head">
+        <h2>整月圆点图</h2>
+        <div class="calendar-actions">
+          <button id="prevMonthBtn" class="btn btn-ghost" type="button">上个月</button>
+          <span id="monthLabel"></span>
+          <button id="nextMonthBtn" class="btn btn-ghost" type="button">下个月</button>
+        </div>
+      </div>
+      <div id="monthGrid" class="month-grid"></div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
